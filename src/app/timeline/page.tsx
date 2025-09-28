@@ -19,7 +19,7 @@ import {
 import { Milestone, Timeline, TeamMember } from '@/types/timeline';
 import MilestoneCard from '@/components/MilestoneCard';
 import PreviewPanel from '@/components/PreviewPanel';
-import { PlusIcon } from '@heroicons/react/24/outline';
+import { PlusIcon, ShareIcon } from '@heroicons/react/24/outline';
 
 const STORAGE_KEY = 'timeline-data';
 
@@ -112,6 +112,7 @@ export default function TimelinePage() {
       status: 'on-track',
       priority: 'medium',
       order: timeline.milestones.length,
+      comments: [],
     };
 
     setTimeline((prevTimeline) => ({
@@ -154,6 +155,13 @@ export default function TimelinePage() {
     setSelectedMilestone(null);
   };
 
+  const shareTimeline = () => {
+    const url = `${window.location.origin}/view/${timeline.id}`;
+    navigator.clipboard.writeText(url);
+    // You could add a toast notification here
+    alert('Share link copied to clipboard!');
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -182,6 +190,13 @@ export default function TimelinePage() {
                     >
                       <PlusIcon className="h-4 w-4 mr-2" />
                       Add Milestone
+                    </button>
+                    <button
+                      onClick={shareTimeline}
+                      className="inline-flex items-center px-3 py-2 border border-gray-300 dark:border-gray-600 text-sm font-medium rounded-md text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors"
+                    >
+                      <ShareIcon className="h-4 w-4 mr-2" />
+                      Share
                     </button>
                     {timeline.milestones.length > 0 && (
                       <button

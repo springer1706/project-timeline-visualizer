@@ -5,6 +5,13 @@ export interface TeamMember {
   initials: string;
 }
 
+export interface Comment {
+  id: string;
+  text: string;
+  author: string;
+  createdAt: string;
+}
+
 export interface Milestone {
   id: string;
   title: string;
@@ -14,6 +21,7 @@ export interface Milestone {
   status: 'on-track' | 'at-risk' | 'complete';
   priority: 'high' | 'medium' | 'low';
   order: number;
+  comments: Comment[];
 }
 
 export interface Timeline {

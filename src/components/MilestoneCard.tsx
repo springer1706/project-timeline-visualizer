@@ -3,7 +3,13 @@
 import { useState } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { Milestone, TeamMember, Status, Priority } from '@/types/timeline';
+import {
+  Milestone,
+  TeamMember,
+  Status,
+  Priority,
+  Comment,
+} from '@/types/timeline';
 import {
   Bars3Icon,
   CalendarIcon,
@@ -12,6 +18,8 @@ import {
   PencilIcon,
   CheckIcon,
   XMarkIcon,
+  ChatBubbleLeftIcon,
+  PlusIcon,
 } from '@heroicons/react/24/outline';
 
 interface MilestoneCardProps {
@@ -72,6 +80,8 @@ export default function MilestoneCard({
     description: milestone.description,
     date: milestone.date,
   });
+  const [showComments, setShowComments] = useState(false);
+  const [newComment, setNewComment] = useState('');
 
   const { setNodeRef, transform, transition, isDragging } = useSortable({
     id: milestone.id,
@@ -97,6 +107,31 @@ export default function MilestoneCard({
       date: milestone.date,
     });
     setIsEditing(false);
+  };
+
+  const handleAddComment = () => {
+    if (newComment.trim()) {
+      const comment: Comment = {
+        id: Date.now().toString(),
+        text: newComment.trim(),
+        author: 'Current User', // In a real app, this would come from auth context
+        createdAt: new Date().toISOString(),
+      };
+
+      onUpdate({
+        ...milestone,
+        comments: [...(milestone.comments || []), comment],
+      });
+
+      setNewComment('');
+    }
+  };
+
+  const handleDeleteComment = (commentId: string) => {
+    onUpdate({
+      ...milestone,
+      comments: milestone.comments?.filter((c) => c.id !== commentId) || [],
+    });
   };
 
   const handleStatusChange = (status: Status) => {
@@ -307,6 +342,75 @@ export default function MilestoneCard({
               >
                 {priorityConfig[milestone.priority].label}
               </span>
+            </div>
+
+            {/* Comments Section */}
+            <div className="mt-4">
+              <button
+                onClick={() => setShowComments(!showComments)}
+                className="flex items-center text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
+              >
+                <ChatBubbleLeftIcon className="h-4 w-4 mr-1" />
+                Comments ({milestone.comments?.length || 0})
+              </button>
+
+              {showComments && (
+                <div className="mt-3 space-y-3">
+                  {/* Add Comment */}
+                  <div className="flex space-x-2">
+                    <input
+                      type="text"
+                      value={newComment}
+                      onChange={(e) => setNewComment(e.target.value)}
+                      placeholder="Add a comment..."
+                      className="flex-1 px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
+                      onKeyPress={(e) =>
+                        e.key === 'Enter' && handleAddComment()
+                      }
+                    />
+                    <button
+                      onClick={handleAddComment}
+                      className="px-3 py-2 text-sm bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    >
+                      <PlusIcon className="h-4 w-4" />
+                    </button>
+                  </div>
+
+                  {/* Comments List */}
+                  {milestone.comments && milestone.comments.length > 0 && (
+                    <div className="space-y-2">
+                      {milestone.comments.map((comment) => (
+                        <div
+                          key={comment.id}
+                          className="bg-gray-50 dark:bg-gray-700 rounded-md p-3"
+                        >
+                          <div className="flex items-center justify-between mb-1">
+                            <span className="text-sm font-medium text-gray-900 dark:text-white">
+                              {comment.author}
+                            </span>
+                            <div className="flex items-center space-x-2">
+                              <span className="text-xs text-gray-500 dark:text-gray-400">
+                                {new Date(
+                                  comment.createdAt
+                                ).toLocaleDateString()}
+                              </span>
+                              <button
+                                onClick={() => handleDeleteComment(comment.id)}
+                                className="text-xs text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
+                              >
+                                Delete
+                              </button>
+                            </div>
+                          </div>
+                          <p className="text-sm text-gray-600 dark:text-gray-300">
+                            {comment.text}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         )}
