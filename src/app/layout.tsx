@@ -50,10 +50,11 @@ export const metadata: Metadata = {
     siteName: 'Project Timeline Visualizer',
     images: [
       {
-        url: '/og-image.svg',
+        url: '/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Project Timeline Visualizer - Visualize and manage your project timelines',
+        type: 'image/png',
       },
     ],
   },
@@ -62,8 +63,9 @@ export const metadata: Metadata = {
     title: 'Project Timeline Visualizer',
     description:
       'A powerful tool for visualizing and managing project timelines with interactive charts and comprehensive project tracking capabilities.',
-    images: ['/og-image.svg'],
+    images: ['/og-image.png'],
     creator: '@projecttimeline',
+    site: '@projecttimeline',
   },
   robots: {
     index: true,
@@ -79,6 +81,13 @@ export const metadata: Metadata = {
   verification: {
     google: 'your-google-verification-code',
   },
+  category: 'technology',
+  classification: 'Project Management Tool',
+  other: {
+    'application-name': 'Project Timeline Visualizer',
+    'msapplication-TileColor': '#1F2937',
+    'theme-color': '#1F2937',
+  },
 };
 
 export default function RootLayout({
@@ -93,8 +102,11 @@ export default function RootLayout({
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#000000" />
+        <meta name="theme-color" content="#1F2937" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="apple-mobile-web-app-title" content="Timeline Visualizer" />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased h-full bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100`}
