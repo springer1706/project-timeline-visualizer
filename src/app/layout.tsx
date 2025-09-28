@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import Link from 'next/link';
 import './globals.css';
 
 const geistSans = Geist({
@@ -108,24 +109,24 @@ export default function RootLayout({
                   </h1>
                 </div>
                 <nav className="hidden md:flex space-x-8">
-                  <a
-                    href="#"
+                  <Link
+                    href="/"
                     className="text-gray-500 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors"
                   >
                     Dashboard
-                  </a>
+                  </Link>
                   <a
                     href="#"
                     className="text-gray-500 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors"
                   >
                     Projects
                   </a>
-                  <a
-                    href="#"
+                  <Link
+                    href="/timeline"
                     className="text-gray-500 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors"
                   >
                     Timeline
-                  </a>
+                  </Link>
                   <a
                     href="#"
                     className="text-gray-500 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors"
