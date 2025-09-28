@@ -113,14 +113,14 @@ export default function RootLayout({
                     href="/"
                     className="text-gray-500 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors"
                   >
-                    Dashboard
+                    Home
                   </Link>
-                  <a
-                    href="#"
+                  <Link
+                    href="/dashboard"
                     className="text-gray-500 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors"
                   >
-                    Projects
-                  </a>
+                    Dashboard
+                  </Link>
                   <Link
                     href="/timeline"
                     className="text-gray-500 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors"
